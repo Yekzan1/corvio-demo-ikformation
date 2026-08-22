@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+  NEW BIKE — Design System Performance & Cyclisme (Inspiré d'AeroTechno)
+  Surfaces sombres en carbone / encre froide + accent orange / ambre électrique.
+*/
+
+@theme {
+  --font-display: var(--ff-display), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--ff-body), system-ui, sans-serif;
+
+  /* Surfaces sombres carbone & encre */
+  --color-ink-950: #080a0e;
+  --color-ink-900: #0d1017;
+  --color-ink-850: #121620;
+  --color-ink-800: #181d2a;
+  --color-ink-750: #1f2535;
+  --color-ink-700: #2a3245;
+
+  /* Neutres & clairs */
+  --color-paper: #f7f8fa;
+  --color-paper-2: #edf0f5;
+  --color-canvas: #ffffff;
+  --color-line: #e2e6ed;
+  --color-line-dark: rgba(255, 255, 255, 0.08);
+
+  /* Accents techniques : Orange Racing & Ambre Cyclisme */
+  --color-amber: #e07a2d;
+  --color-amber-lum: #ff7d1a;
+  --color-amber-strong: #bf5b10;
+  --color-amber-soft: rgba(255, 125, 26, 0.12);
+
+  /* Cyan / Électrique pour la partie VAE */
+  --color-electric: #00d2ff;
+  --color-electric-soft: rgba(0, 210, 255, 0.12);
+
+  /* Rayons */
+  --radius-panel: 24px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  --banner-h: 36px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --on-ink: rgba(243, 246, 252, 0.95);
+  --on-ink-dim: rgba(235, 240, 250, 0.75);
+  --on-ink-faint: rgba(230, 235, 248, 0.55);
+  --hair-dark: rgba(255, 255, 255, 0.09);
+  --hair-dark-2: rgba(255, 255, 255, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--on-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-amber-lum);
+    color: #080a0e;
+  }
+}
+
+/* Grilles techniques en arrière-plan */
+.rule-grid-dark {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Animation Marquee continue fluide */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-infinite {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 22s linear infinite;
+}
+
+.animate-marquee-infinite:hover {
+  animation-play-state: paused;
+}
+
+/* Animations d'entrée */
+.hero-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroFadeIn 0.85s var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 120ms + 60ms);
+}
+
+@keyframes heroFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.node-pulse {
+  animation: pulseLight 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseLight {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 12px var(--color-amber-lum);
+  }
+}
